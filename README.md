@@ -1,2 +1,77 @@
-# pingagain-browser-downloads
-Public downloads for PingAgain Browser. Choose a platform and verify the installer with the SHA-256 checksums included in each release.
+# PingAgain Browser
+
+PingAgain Browser is a desktop app for figuring out why a website is slow, unavailable, or behaving unexpectedly. Enter a URL and run a check from your own device to see HTTP status, redirects, response headers, cache signals, DNS, and TLS in one place. No account is required for local diagnostics.
+
+It can sample pages and sitemaps for broken links and flag mixed content found in static HTML. Local history lets you compare runs after a change. Optional X-Ray recording is available for deeper investigation. For scheduled checks and alerts, use the separate PingAgain cloud monitoring service.
+
+## Download v0.3.0 · Public preview
+
+| Operating system | Download |
+| --- | --- |
+| Windows x64 | [Setup installer](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.3.0/PingAgain-Browser-0.3.0-windows-x64-setup.exe) |
+| Ubuntu amd64 | [Debian package](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.3.0/PingAgain-Browser-0.3.0-ubuntu-amd64.deb) |
+| macOS Apple Silicon | [ARM64 app ZIP](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.3.0/PingAgain-Browser-0.3.0-macos-arm64.app.zip) |
+| macOS Intel | [x64 app ZIP](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.3.0/PingAgain-Browser-0.3.0-macos-x64.app.zip) |
+
+[Release notes](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/tag/v0.3.0) · [SHA-256 checksums](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.3.0/PingAgain-Browser-0.3.0-SHA256SUMS.txt)
+
+## Install and launch
+
+Run the checksum command from your download folder before installing. Compare the result for your file with the matching line in the checksum file linked above. If the hashes differ, discard that download and fetch it again.
+
+### Windows x64
+
+1. Download the Windows setup installer.
+2. Open PowerShell in your download folder and run:
+
+   ```powershell
+   Get-FileHash .\PingAgain-Browser-0.3.0-windows-x64-setup.exe -Algorithm SHA256
+   ```
+
+3. Open the verified installer, follow the setup prompts, then launch **PingAgain Browser** from the Start menu.
+
+The Windows installer is unsigned. If Windows or your organization blocks installation, follow your device policy and use an approved test environment.
+
+### Ubuntu amd64
+
+1. Download the Debian package.
+2. Open Terminal in your download folder and run:
+
+   ```bash
+   sha256sum PingAgain-Browser-0.3.0-ubuntu-amd64.deb
+   ```
+
+3. Once the hash matches, install the package:
+
+   ```bash
+   sudo apt install ./PingAgain-Browser-0.3.0-ubuntu-amd64.deb
+   ```
+
+4. Open **PingAgain Browser** from your applications menu.
+
+### macOS · Apple Silicon and Intel
+
+1. Open **Apple menu → About This Mac**. Choose Apple Silicon if the window lists an Apple chip, or Intel if it lists an Intel processor.
+2. Download the ZIP for your Mac. Open Terminal in your download folder and run the matching command:
+
+   ```bash
+   # Apple Silicon
+   shasum -a 256 PingAgain-Browser-0.3.0-macos-arm64.app.zip
+
+   # Intel
+   shasum -a 256 PingAgain-Browser-0.3.0-macos-x64.app.zip
+   ```
+
+3. Once the hash matches, double-click the ZIP, move **PingAgain Browser.app** to **Applications**, and open it there.
+
+The macOS builds are unsigned and lack Apple notarization. If macOS or your organization blocks the app, follow your device policy and use an approved test environment.
+
+## Run your first check
+
+1. Open **PingAgain Browser** and enter a full URL, such as `https://example.com`.
+2. Run the check and open **Overview** for the results.
+3. After changing DNS, a certificate, or a redirect, rerun the same URL and use local history to compare the results.
+
+## Preview limitations
+
+The Linux graphical smoke test passed on Debian 13. The Windows and macOS packages passed structural and payload checks, and native launch testing is pending. Broken link and sitemap checks use bounded sampling. Mixed content findings come from static HTML. Full recursive crawling and local Lighthouse are outside the scope of this preview.
