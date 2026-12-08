@@ -2,26 +2,28 @@
 
 PingAgain Browser is a desktop app for figuring out why a website is slow, unavailable, or behaving unexpectedly. Enter a URL and run a check from your own device to see HTTP status, redirects, response headers, cache signals, DNS, and TLS in one place. No account is required for local diagnostics.
 
-It can sample pages and sitemaps for broken links and flag mixed content found in static HTML. Local history lets you compare runs after a change. For scheduled checks and alerts, use the separate PingAgain cloud monitoring service.
+It can sample links found on a page, validate a sitemap and flag mixed content found in static HTML. Local history lets you compare runs after a change. For scheduled checks and alerts, use the separate PingAgain cloud monitoring service.
 
-## Download v0.4.2 · Public preview
+## Download v0.5.0 · Public preview
 
 Use **+** to open a website tab or **New window** for a separate browser window. Each tab has Back, Forward, Refresh, a searchable address bar and bookmarks. **Connect PingAgain** opens the monitors workspace in a regular tab. Select the pinned **Diagnostics** tab to return to the same scan and module.
 
-The Overview groups all 14 modules, shows issues and on-demand checks first, and offers a list view. A new cyan globe-and-pulse icon identifies the app in your launcher.
+The Overview animates the measured request flow and explains where failed checks stopped. All 14 diagnostics remain available. Click **Analyze** from a website tab to run a separate local probe for its URL. Use **Sitemap** to inspect automatic discovery or check and remember a custom path.
+
+Create **local profiles** to separate site logins, bookmarks, browsing history and scan data. The original profile becomes **Personal** after upgrading, and **Private window** provides a temporary session. Profiles stay on this device.
 
 | Operating system | Download |
 | --- | --- |
-| Windows x64 | [Setup installer](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.4.2/PingAgain-Browser-0.4.2-windows-x64-setup.exe) |
-| Ubuntu amd64 | [Debian package](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.4.2/PingAgain-Browser-0.4.2-ubuntu-amd64.deb) |
-| macOS Apple Silicon | [ARM64 app ZIP](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.4.2/PingAgain-Browser-0.4.2-macos-arm64.app.zip) |
-| macOS Intel | [x64 app ZIP](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.4.2/PingAgain-Browser-0.4.2-macos-x64.app.zip) |
+| Windows x64 | [Setup installer](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.5.0/PingAgain-Browser-0.5.0-windows-x64-setup.exe) |
+| Ubuntu amd64 | [Debian package](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.5.0/PingAgain-Browser-0.5.0-ubuntu-amd64.deb) |
+| macOS Apple Silicon | [ARM64 app ZIP](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.5.0/PingAgain-Browser-0.5.0-macos-arm64.app.zip) |
+| macOS Intel | [x64 app ZIP](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.5.0/PingAgain-Browser-0.5.0-macos-x64.app.zip) |
 
-[Release notes](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/tag/v0.4.2) · [SHA-256 checksums](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.4.2/PingAgain-Browser-0.4.2-SHA256SUMS.txt)
+[Release notes](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/tag/v0.5.0) · [SHA-256 checksums](https://github.com/Iamdilipkumar/pingagain-browser-downloads/releases/download/v0.5.0/PingAgain-Browser-0.5.0-SHA256SUMS.txt)
 
 ## Upgrading an existing installation
 
-If you have v0.3.0, download v0.4.2 once using the table above. Close PingAgain Browser before installing. On Ubuntu, installing the newer local DEB upgrades the existing package. On Windows, run the setup under the same Windows user. On macOS, replace the existing app in Applications with the matching architecture. Local diagnosis works without a PingAgain account.
+If you have v0.3.0, download v0.5.0 once using the table above. Close PingAgain Browser before installing. On Ubuntu, installing the newer local DEB upgrades the existing package. On Windows, run the setup under the same Windows user. On macOS, replace the existing app in Applications with the matching architecture. Local diagnosis works without a PingAgain account.
 
 Starting with v0.4.0, the app checks on launch and daily while open. A notice names the release and installer for your device. You can also select **••• → Check for updates**. Choose **View release & download** to open GitHub Releases in your default browser. Under **Assets**, download the installer for your device and match its SHA-256 checksum. Close PingAgain Browser and install the package using the steps below. On Ubuntu, APT installs the downloaded DEB with your local administrator approval.
 
@@ -35,7 +37,7 @@ Run the checksum command from your download folder before installing. Compare th
 2. Open PowerShell in your download folder and run:
 
    ```powershell
-   Get-FileHash .\PingAgain-Browser-0.4.2-windows-x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\PingAgain-Browser-0.5.0-windows-x64-setup.exe -Algorithm SHA256
    ```
 
 3. Open the verified installer, follow the setup prompts, then launch **PingAgain Browser** from the Start menu.
@@ -48,13 +50,13 @@ The Windows installer is unsigned. If Windows or your organization blocks instal
 2. Open Terminal in your download folder and run:
 
    ```bash
-   sha256sum PingAgain-Browser-0.4.2-ubuntu-amd64.deb
+   sha256sum PingAgain-Browser-0.5.0-ubuntu-amd64.deb
    ```
 
 3. Once the hash matches, install the package:
 
    ```bash
-   sudo apt install ./PingAgain-Browser-0.4.2-ubuntu-amd64.deb
+   sudo apt install ./PingAgain-Browser-0.5.0-ubuntu-amd64.deb
    ```
 
 4. Open **PingAgain Browser** from your applications menu.
@@ -66,10 +68,10 @@ The Windows installer is unsigned. If Windows or your organization blocks instal
 
    ```bash
    # Apple Silicon
-   shasum -a 256 PingAgain-Browser-0.4.2-macos-arm64.app.zip
+   shasum -a 256 PingAgain-Browser-0.5.0-macos-arm64.app.zip
 
    # Intel
-   shasum -a 256 PingAgain-Browser-0.4.2-macos-x64.app.zip
+   shasum -a 256 PingAgain-Browser-0.5.0-macos-x64.app.zip
    ```
 
 3. Once the hash matches, double-click the ZIP, move **PingAgain Browser.app** to **Applications**, and open it there.
